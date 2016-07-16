@@ -9,9 +9,10 @@ header p {
 
 abbr {
 	font-size: inherit;
+	font-weight: 700;
 }
 
-#map {
+.map {
 	position: relative;
 }
 
@@ -19,4 +20,26 @@ mark {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
+}
+
+.buttons {
+	margin-bottom: 50px;
+	text-align: center;
+}
+
+.buttons__button {
+	display: inline-block;
+	width: 135px;
+	height: 40px;
+	margin: 0 5px;
+	font-size: 0;
+	background: no-repeat center;
+}
+
+.buttons__button_appstore {
+	background-image: url('../images/appstore.svg');
+}
+
+.buttons__button_gplay {
+	background-image: url('../images/gplay.svg'); 
 }
