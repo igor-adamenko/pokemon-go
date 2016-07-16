@@ -1,8 +1,6 @@
-var data = [], 
-    mapNode = document.getElementById('map'),
-    gplayLink = 'https://play.google.com/store/apps/details?id=com.nianticlabs.pokemongo';
+var mapNode = document.getElementById('map');
 
-function updateChart(chart, mapData, options) {
+function updateChart(chart, mapData, options) {    
     chart.draw(mapData, options);
 }
 
@@ -33,18 +31,15 @@ function init() {
     request.onreadystatechange = function() {
         if (request.readyState == 4) {
             if (request.status == 200) {
-                data = JSON.parse(request.responseText);
+                var json = JSON.parse(request.responseText),
+                    data = [['Country']].concat(json.map(function(cur) {
+                        return [cur];
+                    }));
                 
-                var mapData = [['Country']];
-
-                mapData = mapData.concat(data.map(function(cur) {
-                    return [cur.country];
-                }));
-
                 google.load('visualization', '1', {
                     packages: ['geochart'],
                     callback: function() {
-                        drawMap(mapData);        
+                        drawMap(data);        
                     } 
                 });
             } else {
