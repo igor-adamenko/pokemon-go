@@ -1,0 +1,22 @@
+body > footer, body > header, body > main {
+	max-width: 95%;
+}
+
+header p {
+	color: #777;
+	font-style: italic;
+}
+
+abbr {
+	font-size: inherit;
+}
+
+#map {
+	position: relative;
+}
+
+mark {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
