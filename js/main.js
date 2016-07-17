@@ -1,8 +1,10 @@
 var mapNode = document.getElementById('map');
 
-function createChart(mapData, options) { 
-    mapNode.innerHTML = ''; 
-    new google.visualization.GeoChart(mapNode).draw(mapData, options);
+function createChart(mapData, options, delay) { 
+    setTimeout(function() {
+        mapNode.innerHTML = ''; 
+        new google.visualization.GeoChart(mapNode).draw(mapData, options);
+    }, delay ? 100 : 0);
 }
 
 function showError() {
@@ -14,14 +16,13 @@ function drawMap(data) {
         options = {
             dataMode: 'regions',
             defaultColor: '#3164b1'
-        };
+        },
+        event = 'onorientationchange' in window ? 'orientationchange' : 'resize';
 
     createChart(mapData, options);
 
-    ['resize', 'orientationchange'].forEach(function(e) {
-        window.addEventListener(e, function() {
-            createChart(mapData, options);
-        });
+    window.addEventListener(event, function() {
+        createChart(mapData, options, event == 'orientationchange');
     });
 }
 
